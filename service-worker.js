@@ -1,5 +1,5 @@
 //step two
-const cacheName = "site-cache";
+const cacheName = "site-cache-v2";
 const files = [
   "/",
   "index.html",

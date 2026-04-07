@@ -125,7 +125,7 @@
   <main>
     <div id="cardContainer">
       <div id="imgContainer">
-        <img src="" alt="lost in the city lights image" id="cover">
+        <img src="" alt="image_cover" id="cover" loading="eager">
         <p id="imgTitle"></p>
         <small id="author"></small>
       </div>
@@ -136,7 +136,7 @@
             <small id="currentTime"></small>
             <small id="totalTime"></small>
           </div>  
-          <input type="range" id="progress-bar" value="0" min="0" max="100" name="progress-bar">
+          <input type="range" id="progress-bar" value="0" min="0" max="100" name="progress-bar" aria-label="Song progress">
         </div>
         <div id="controlbtns">
           <button aria-label="previous" title="previous" id="previous" onclick="prevSong()"><img src="resources/Stop_and_play_fill-1.svg" width="32" height="38" alt="previous"></button>
