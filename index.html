@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Music Player website , Offline and free">
+    <link
+      rel="icon"
+      href="resources/favicon.ico"
+      type="image/x-icon"
+      sizes="96x96"
+    />
+
+    <title>Music Player | devChallenges.io</title>
+
+    <!--You are welcome to delete these styles or modify them in your own stylesheet -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      @font-face {
+        font-family: "Inter" , sans-serif , "Outfit";
+        src: url("resources/Inter/Inter-VariableFont_opsz\,wght.ttf");
+        src: url("resources/Outfit/Outfit-VariableFont_wght.ttf");
+      }
+      body {
+        height: 100vh;
+        font-family: "Inter" , sans-serif , "Outfit";
+        background: url("resources/gradient-bg-small.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        color: #E5E7EB;
+      }
+      main{
+        width: 100%;
+        height: 100%;
+        display: flex;
+      }
+      #cardContainer{
+        width: 350px;
+        height: 520px;
+        margin: auto;
+        background-color: #121826a6;
+        border-radius: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 22px;
+      }
+      #imgContainer{
+        display: flex;
+        gap: 10px;
+        text-align: center;
+        flex-direction: column;
+      }
+      #imgContainer img{
+        width: 306px;
+        height: 288px;
+        margin: auto;
+        border-radius: 20px;
+      }
+      #imgContainer p{
+        font-size: 16px;
+      }
+      #imgContainer #author{
+        font-size: 12px;
+        color: #4D5562;
+      }
+
+      #songControl{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      #progressContainer{
+        width: 100%;
+      }
+      #progressContainer small{
+        color: #4D5562;
+      }
+      #progressContainer #progress-bar{
+        -webkit-appearance: none;
+        width: 100%;
+        cursor: pointer;
+        border-radius: 10px;
+        background-color: #E5E7EB;
+        outline: none;
+        height: 5px;
+      }
+      #progressContainer #progress-bar::-webkit-slider-thumb{
+        -webkit-appearance: none;
+        width: 0;
+        height: 0;
+      }
+      #progressTime{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      #controlbtns{
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+      #controlbtns button{
+        cursor: pointer;
+        background-color: transparent;
+        border: none;
+      }
+      #controlbtns #pause{
+        background-color: #C93B76;
+        border-radius: 50%;
+        padding: 10px 11px;
+        /* Play Button shadow */
+        filter: drop-shadow(0px 8px 16px rgba(201, 59, 118, 0.25));
+      }
+    </style>
+  </head>
+  <body>
+  <main>
+    <div id="cardContainer">
+      <div id="imgContainer">
+        <img src="" alt="lost in the city lights image" id="cover">
+        <p id="imgTitle"></p>
+        <small id="author"></small>
+      </div>
+      <div id="songControl">
+        <audio id="song" src=""></audio>
+        <div id="progressContainer">
+          <div id="progressTime">
+            <small id="currentTime"></small>
+            <small id="totalTime"></small>
+          </div>  
+          <input type="range" id="progress-bar" value="0" min="0" max="100" name="progress-bar">
+        </div>
+        <div id="controlbtns">
+          <button aria-label="previous" title="previous" id="previous" onclick="prevSong()"><img src="resources/Stop_and_play_fill-1.svg" width="32" height="38" alt="previous"></button>
+          <button aria-label="pause" title="pause" id="pause"><img src="resources/Play_fill.svg" width="32" height="32" alt="pause" id="playBtnImage"></button>
+          <button aria-label="next" title="next" id="next" onclick="nextSong()"><img src="resources/Stop_and_play_fill_reverse.svg" width="32" height="38" alt="next"></button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="main.js" defer></script>
+  </body>
+</html>
